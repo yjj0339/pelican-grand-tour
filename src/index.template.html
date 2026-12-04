@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>鹈鹕骑行记 · Pelican Grand Tour</title>
+<style>
+:root{--ink:#1d1d1f;--ink2:rgba(29,29,31,.6);--accent:#0a84ff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b1020;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+#stage{position:fixed;inset:0;width:100vw;height:100vh;display:block;cursor:pointer;touch-action:none}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.68),rgba(255,255,255,.46));backdrop-filter:blur(24px) saturate(1.8);-webkit-backdrop-filter:blur(24px) saturate(1.8);border:1px solid rgba(255,255,255,.72);box-shadow:0 12px 40px rgba(12,24,60,.2),0 1px 0 rgba(255,255,255,.7) inset,0 0 0 .5px rgba(20,30,60,.08);border-radius:20px}
+#hud{position:fixed;left:18px;top:18px;display:flex;align-items:center;gap:14px;padding:10px 18px;transition:opacity .4s,transform .4s;opacity:0;animation:uiIn .8s ease 1.5s both}
+.stat{display:flex;flex-direction:column;min-width:62px}
+.stat .k{font-size:11px;letter-spacing:.1em;color:var(--ink2)}
+.stat .v{display:flex;align-items:baseline;gap:4px}
+.stat b{font-size:23px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat i{font-style:normal;font-size:11px;color:var(--ink2)}
+.sep{width:1px;height:28px;background:rgba(20,30,60,.12)}
+#tools{position:fixed;right:18px;top:18px;display:flex;gap:4px;padding:7px;transition:opacity .4s;opacity:0;animation:uiIn .8s ease 1.7s both}
+#tools button{width:38px;height:38px;border-radius:12px;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;transition:background .15s,transform .1s}
+#tools button:hover{background:rgba(255,255,255,.62)}
+#tools button:active{transform:scale(.93)}
+#tools button.on{background:rgba(10,132,255,.16)}
+#tools svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#dock{position:fixed;left:10px;right:10px;bottom:18px;margin:0 auto;width:max-content;max-width:calc(100vw - 20px);display:flex;align-items:center;gap:16px;padding:11px 16px;flex-wrap:wrap;justify-content:center;transition:opacity .4s;opacity:0;animation:uiInD .8s ease 1.9s both}
+.grp{display:flex;align-items:center;gap:9px}
+.grp label{font-size:12px;color:var(--ink2);white-space:nowrap}
+.grp label b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;margin-left:5px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:132px;height:22px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:rgba(20,30,60,.16)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;margin-top:-6.5px;box-shadow:0 1px 4px rgba(0,0,0,.28),0 0 0 .5px rgba(0,0,0,.08)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:rgba(20,30,60,.16)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.28)}
+.seg{display:flex;background:rgba(20,30,60,.08);border-radius:11px;padding:2px}
+.seg button{border:0;background:transparent;padding:6px 11px;border-radius:9px;font-size:13px;color:var(--ink2);cursor:pointer;transition:.15s;font-family:inherit}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.chip{border:0;padding:6px 11px;border-radius:999px;font-size:12px;background:rgba(20,30,60,.08);color:var(--ink2);cursor:pointer;font-family:inherit;transition:.15s}
+.chip.on{background:var(--accent);color:#fff}
+.act{border:0;padding:8px 11px;border-radius:12px;background:rgba(255,255,255,.72);font-size:13px;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 1px 3px rgba(0,0,0,.1),0 0 0 .5px rgba(0,0,0,.06);transition:transform .08s,background .15s;font-family:inherit;white-space:nowrap}
+.act:hover{background:#fff}
+.act:active,.act.hold{transform:scale(.95);background:#fff}
+kbd{font:11px ui-monospace,Menlo,Consolas,monospace;background:rgba(20,30,60,.08);border-radius:5px;padding:1px 5px;color:var(--ink2)}
+#hint{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);font-size:12px;color:rgba(255,255,255,.94);text-shadow:0 1px 6px rgba(0,0,0,.5);letter-spacing:.05em;pointer-events:none;transition:opacity .8s;white-space:nowrap;opacity:0;animation:uiInH .8s ease 2.4s both}
+#hint.gone{opacity:0!important}
+#title{position:fixed;inset:0;display:grid;place-items:start center;padding-top:15vh;pointer-events:none;opacity:0;animation:titleIn 4.8s ease both}
+#title div{text-align:center}
+.t1{font-size:clamp(34px,6.2vw,80px);font-weight:700;letter-spacing:.16em;color:#fff;text-shadow:0 4px 34px rgba(0,0,0,.4);padding-left:.16em}
+.t2{font-size:clamp(11px,1.3vw,15px);letter-spacing:.55em;color:rgba(255,255,255,.88);margin-top:12px;text-shadow:0 2px 12px rgba(0,0,0,.4);padding-left:.55em}
+.bar{position:fixed;left:0;right:0;height:11vh;background:#05070f;pointer-events:none;animation:barOut 1.6s cubic-bezier(.7,0,.2,1) .9s both}
+.bar.top{top:0;transform-origin:top}.bar.bot{bottom:0;transform-origin:bottom}
+@keyframes barOut{to{transform:scaleY(0)}}
+@keyframes titleIn{0%{opacity:0;transform:translateY(14px)}16%{opacity:1;transform:none}72%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@keyframes uiIn{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes uiInD{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes uiInH{from{opacity:0}to{opacity:1}}
+body.ui-hidden #hud,body.ui-hidden #tools,body.ui-hidden #dock,body.ui-hidden #hint{opacity:0!important;pointer-events:none}
+@media (max-width:760px){input[type=range]{width:96px}kbd{display:none}.act{padding:8px 9px}#hud{left:10px;top:10px;padding:8px 12px;gap:10px}#tools{right:10px;top:10px}#tools button{width:34px;height:34px}.stat{min-width:50px}.stat b{font-size:19px}#hint{display:none}#dock{gap:9px;padding:10px 12px;bottom:10px}}
+@media (max-width:520px){#tools{top:70px}#dock .grp{gap:7px}}
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="hud" class="glass">
+  <div class="stat"><span class="k">时速</span><span class="v"><b id="vSpeed">29</b><i>km/h</i></span></div>
+  <div class="sep"></div>
+  <div class="stat"><span class="k">里程</span><span class="v"><b id="vDist">0.00</b><i>km</i></span></div>
+  <div class="sep"></div>
+  <div class="stat"><span class="k">鱼获</span><span class="v"><b id="vFish">0</b><i>条</i></span></div>
+</div>
+<div id="tools" class="glass">
+  <button id="bSound" title="声音 (M)"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="iSoundOn" style="display:none" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path id="iSoundOff" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+  <button id="bPhoto" title="拍照保存 (P)"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2h6.8L17 8h3v10H4z"/><circle cx="12" cy="13" r="3.2"/></svg></button>
+  <button id="bFull" title="全屏 (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="bHide" title="隐藏界面 (H)"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
+</div>
+<div id="hint">点击鹈鹕鸣叫 · 点击空白处跳跃 · 滚轮缩放 · 空中按住 W 展翅 · H 隐藏界面 · P 拍照</div>
+<div id="dock" class="glass">
+  <div class="grp"><label>时间<b id="vTime">17:15</b></label><input id="sTime" type="range" min="0" max="24" step="0.05" value="17.25"><button id="bAuto" class="chip on">自动</button></div>
+  <div class="grp"><label>天气</label><div class="seg" id="segWx"><button data-w="clear" class="on">晴</button><button data-w="rain">雨</button><button data-w="snow">雪</button><button data-w="fog">雾</button></div></div>
+  <div class="grp"><label>巡航</label><input id="sSpeed" type="range" min="0.2" max="2.2" step="0.05" value="1"></div>
+  <div class="grp"><button id="bJump" class="act">跳跃<kbd>空格</kbd></button><button id="bBoost" class="act">冲刺<kbd>Shift</kbd></button><button id="bWheel" class="act">抬轮<kbd>W</kbd></button><button id="bBell" class="act">鸣铃<kbd>B</kbd></button><button id="bSquawk" class="act">鸣叫<kbd>Q</kbd></button></div>
+</div>
+<div id="title"><div><div class="t1">鹈鹕骑行记</div><div class="t2">PELICAN · GRAND · TOUR</div></div></div>
+<div class="bar top"></div><div class="bar bot"></div>
+<script>
+/*__BUNDLE__*/
+</script>
+</body>
+</html>

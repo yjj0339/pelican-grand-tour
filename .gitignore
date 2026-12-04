@@ -1,0 +1,5 @@
+.workbuddy/
+qa-shot.cjs
+*.log
+.DS_Store
+Thumbs.db
