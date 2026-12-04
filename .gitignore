@@ -4,3 +4,6 @@ qa-shot.cjs
 .DS_Store
 Thumbs.db
 .wbapp_*.genie
+qa/
+qa-matrix.cjs
+qa-official/

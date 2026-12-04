@@ -89,13 +89,14 @@ function drawWing(ctx,far){
   const side=lerp(1,-1,sp),fk=0.3+0.7*Math.abs(side);
   const fa=Math.atan2(wy-ey,wx-ex);const base=far?C('#e6e1d6',-0.06):C(PC.white);const tipC=C('#3c3c44',far?-0.1:0,0.9),edge=C('#a9a295',0,far?0.28:0.5);
   const n=8+Math.round(3*sp);
-  for(let i=0;i<n;i++){const u=i/(n-1),bx=lerp(ex,wx,u*0.95),by=lerp(ey,wy,u*0.95),ang=fa+side*(PI/2+0.42+u*0.62+sp*(0.15+u*0.5)),L=(30+u*22)*fk*(1+sp*0.95)*(far?0.9:1);feather(ctx,bx,by,ang,L,L*0.21,base,i>=n-3?tipC:null,edge);}
+  for(let i=0;i<n;i++){const u=i/(n-1),bx=lerp(ex,wx,u*0.95),by=lerp(ey,wy,u*0.95),ang=fa+side*(PI/2+0.55+u*0.55+sp*(0.1-u*0.45)),L=(30+u*20)*fk*(1+sp*0.95)*(far?0.9:1);feather(ctx,bx,by,ang,L,L*0.2,base,i>=n-2?tipC:null,edge);}
   const ua=Math.atan2(ey-sh[1],ex-sh[0]);const m=4+Math.round(3*sp);
   for(let i=0;i<m;i++){const u=(i+0.5)/m,bx=lerp(sh[0],ex,u),by=lerp(sh[1],ey,u);feather(ctx,bx,by,ua+side*(PI/2+0.3+sp*(0.25+u*0.55)),(16+i*3)*fk*(1+sp*2.2),6*(1+sp*1.2),base,null,edge);}
   ctx.lineCap='round';ctx.lineJoin='round';
-  ctx.strokeStyle=C('#a9a295',0,far?0.3:0.55);ctx.lineWidth=16.6;ctx.beginPath();ctx.moveTo(sh[0],sh[1]);ctx.lineTo(ex,ey);ctx.stroke();ctx.lineWidth=12.6;ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(wx,wy);ctx.stroke();
-  ctx.strokeStyle=base;ctx.lineWidth=15;ctx.beginPath();ctx.moveTo(sh[0],sh[1]);ctx.lineTo(ex,ey);ctx.stroke();
-  ctx.lineWidth=11;ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(wx,wy);ctx.stroke();
+  const eg=C('#a9a295',0,far?0.3:0.55);
+  limb(ctx,sh,[ex,ey],20.5,15.5,4,eg);limb(ctx,[ex,ey],[wx,wy],15.5,10,3,eg);
+  limb(ctx,sh,[ex,ey],19,14,4,base);limb(ctx,[ex,ey],[wx,wy],14,8.8,3,base);
+  ctx.fillStyle=base;ctx.beginPath();ctx.ellipse(sh[0]+1,sh[1]+3,9.5,10,0.35,0,TAU);ctx.fill();
   ctx.strokeStyle=C('#b5ae9f',0,far?0.25:0.45);ctx.lineWidth=1;ctx.beginPath();ctx.arc(sh[0],sh[1],7,0.4,2.6);ctx.stroke();ctx.beginPath();ctx.arc(sh[0]+3,sh[1]+2,6,0.5,2.5);ctx.stroke();
   if(sp<0.5){ctx.fillStyle=base;for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(wx+2+i*3.2,wy+1.5,2.4,5.2,0.3,0,TAU);ctx.fill();}}
   else{feather(ctx,wx,wy,fa+side*0.5,22*fk,5,base,tipC,edge);feather(ctx,wx,wy,fa-side*0.2,20*fk,5,base,tipC,edge);}

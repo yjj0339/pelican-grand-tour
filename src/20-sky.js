@@ -51,8 +51,8 @@ function drawMoon(ctx){
 function drawSun(ctx,t){
   const s=sunPos();if(s.d<-0.12||s.d>1.12)return;const z=pxPerUnit();const vis=1-P.oc*0.92;if(vis<0.03)return;
   const R=30*z;ctx.save();
-  if(s.alt<0.5&&vis>0.3){ctx.globalCompositeOperation='lighter';const k=(1-s.alt/0.5)*vis*0.10;const n=14;
-    for(let i=0;i<n;i++){const a=i*TAU/n+t*0.02+hash(i)*0.3,w=0.045+hash(i+9)*0.07,L=R*(18+hash(i+3)*14);const gr=ctx.createRadialGradient(s.x,s.y,R,s.x,s.y,L);gr.addColorStop(0,css(P.sun,k));gr.addColorStop(1,css(P.sun,0));ctx.fillStyle=gr;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.x+Math.cos(a-w)*L,s.y+Math.sin(a-w)*L);ctx.lineTo(s.x+Math.cos(a+w)*L,s.y+Math.sin(a+w)*L);ctx.closePath();ctx.fill();}
+  if(s.alt<0.45&&s.alt>-0.13&&vis>0.3){ctx.globalCompositeOperation='lighter';const k=clamp(1-s.alt/0.5,0,1)*vis*0.085;const n=14;
+    for(let i=0;i<n;i++){const a=i*TAU/n+t*0.02+hash(i)*0.3,w=0.045+hash(i+9)*0.07,L=R*(11+hash(i+3)*9);const gr=ctx.createRadialGradient(s.x,s.y,R,s.x,s.y,L);gr.addColorStop(0,css(P.sun,k));gr.addColorStop(1,css(P.sun,0));ctx.fillStyle=gr;ctx.beginPath();ctx.moveTo(s.x,s.y);ctx.lineTo(s.x+Math.cos(a-w)*L,s.y+Math.sin(a-w)*L);ctx.lineTo(s.x+Math.cos(a+w)*L,s.y+Math.sin(a+w)*L);ctx.closePath();ctx.fill();}
     ctx.globalCompositeOperation='source-over';}
   ctx.globalCompositeOperation='lighter';
   const g=ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,R*13);g.addColorStop(0,css(P.sun,0.5*vis));g.addColorStop(0.1,css(P.sun,0.28*vis));g.addColorStop(0.4,css(P.sun,0.09*vis));g.addColorStop(1,css(P.sun,0));
